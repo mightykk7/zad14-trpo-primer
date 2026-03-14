@@ -34,7 +34,7 @@ namespace Pract12.Pages
             var rolesService = RolesService.Roles;
             Avatars = new ObservableCollection<string>
             {
-                "C:\\Users\\st310-02\\Desktop\\Pract12\\Avatar\\images.png"
+                "C:\\Users\\st310-02\\Desktop\\zad13-trpo-main\\Avatar\\images.png"
             };
             if (_editUser != null)
             {

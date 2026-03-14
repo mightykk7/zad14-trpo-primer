@@ -1,0 +1,83 @@
+﻿<Page x:Class="Pract12.Pages.GroupMembersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:m="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="GroupMembersPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="back">Назад</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="addMember">Добавить участника</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="removeMember">Удалить</Button>
+        </StackPanel>
+
+        <ListView Grid.Row="1" 
+                  Style="{StaticResource MaterialDesignListView}"
+                  ItemsSource="{Binding GroupMembers}"
+                  SelectedItem="{Binding SelectedMember}"
+                  MouseDoubleClick="editMember">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Логин: "/>  
+                                <Run Text="{Binding User.Login}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Имя: "/>  
+                                <Run Text="{Binding User.Name}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Email: "/>  
+                                <Run Text="{Binding User.Email}"/>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Дата вступления: "/>  
+                                <Run Text="{Binding JoinedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" 
+                                Background="#9C27B0"
+                                CornerRadius="10"
+                                Padding="5,2"
+                                VerticalAlignment="Center"
+                                Margin="10,0,0,0">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsModerator}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="Модератор" 
+                                       Foreground="White"
+                                       FontSize="11"
+                                       FontWeight="Bold"/>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Users\st310-02\Desktop\zad13-trpo-main\App.xaml
-5-1818877325
+91934729696
 22536801419
-351662736231
+431957056218
 231-889772825
-MainWindow.xaml;Pages\MainPage.xaml;Pages\RoleFormPage.xaml;Pages\RolePage.xaml;Pages\StudentFormPage.xaml;
+MainWindow.xaml;Pages\GroupMembersPage.xaml;Pages\InterestGroupForm.xaml;Pages\InterestGroupPage.xaml;Pages\MainPage.xaml;Pages\MemberFormPage.xaml;Pages\RoleFormPage.xaml;Pages\RolePage.xaml;Pages\StudentFormPage.xaml;
 
-False
+True
 

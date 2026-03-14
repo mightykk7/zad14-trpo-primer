@@ -58,7 +58,7 @@ namespace Pract12.Pages {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/Pract12;V1.0.0.0;component/pages/studentformpage.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/Pract12;component/pages/studentformpage.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Pages\StudentFormPage.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

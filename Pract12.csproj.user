@@ -2,7 +2,19 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
+    <Compile Update="Pages\GroupMembersPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Pages\InterestGroupForm.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Pages\InterestGroupPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Pages\MainPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Pages\MemberFormPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Pages\RoleFormPage.xaml.cs">
@@ -16,6 +28,18 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Pages\GroupMembersPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\InterestGroupForm.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\InterestGroupPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\MemberFormPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Pages\RoleFormPage.xaml">
       <SubType>Designer</SubType>
     </Page>

@@ -16,6 +16,7 @@ using System.Windows.Shapes;
 using System.Data;
 using Pract12.Service;
 using Pract12.Models;
+using System.Collections.ObjectModel;
 
 namespace Pract12.Pages
 {
@@ -26,9 +27,14 @@ namespace Pract12.Pages
     {
         public UserService service { get; set; } = new();
         public User? user { get; set; } = null;
+        public ObservableCollection<string> Avatars { get; }
         public MainPage()
         {
             InitializeComponent();
+            Avatars = new ObservableCollection<string>
+            {
+                "C:\\Users\\st310-02\\Desktop\\zad13-trpo-main\\Avatar\\images.png"
+            };
             DataContext = this;
         } 
 
@@ -74,6 +80,11 @@ namespace Pract12.Pages
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RolePage());
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new InterestGroupPage());
         }
     }
 }

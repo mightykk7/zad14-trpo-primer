@@ -1,0 +1,44 @@
+﻿<Page x:Class="Pract12.Pages.InterestGroupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:m="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="InterestGroupPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="back">Назад</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="add">Добавить</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="remove">Удалить</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="viewMembers">Участники</Button>
+        </StackPanel>
+
+        <ListView Grid.Row="1" 
+                  Style="{StaticResource MaterialDesignListView}"
+                  ItemsSource="{Binding service.InterestGroups}"
+                  MouseDoubleClick="edit"
+                  SelectedItem="{Binding current}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                        <Run Text="Название: "/>  
+                        <Run Text="{Binding Title}"/>
+                        <LineBreak/>
+                        <Run Text="Описание: "/>  
+                        <Run Text="{Binding Description}"/>
+                    </TextBlock>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

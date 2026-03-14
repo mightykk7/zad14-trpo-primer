@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using Pract12.data;
 using Pract12.classes;
+using System.Collections.ObjectModel;
 
 namespace Pract12.Models
 {
@@ -70,6 +71,12 @@ namespace Pract12.Models
         {
             get => _role;
             set => SetProperty(ref _role, value);
+        }
+        private ObservableCollection<UserInterestGroup> _userInterestGroups;
+        public ObservableCollection<UserInterestGroup> UserInterestGroups
+        {
+            get => _userInterestGroups;
+            set => SetProperty(ref _userInterestGroups, value);
         }
     }
 }

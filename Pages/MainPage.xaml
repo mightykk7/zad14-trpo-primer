@@ -16,42 +16,63 @@
             <Setter Property="Padding" Value="5"/>
         </Style>
     </Page.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
             <Button Click="go_form" Style="{StaticResource MaterialDesignFlatButton}">Добавить</Button>
-            <Button Click="Edit" Style="{StaticResource MaterialDesignFlatButton}">Редактировать</Button>
             <Button Click="remove" Style="{StaticResource MaterialDesignFlatButton}" Cursor="Hand">Удалить</Button>
             <Button Style="{StaticResource MaterialDesignFlatButton}" Click="Button_Click">Роли</Button>
+            <Button Style="{StaticResource MaterialDesignFlatButton}" Click="Button_Click_1">Группы интересов</Button>
         </StackPanel>
-        <ListView Grid.Row="1" ItemsSource="{Binding service.Users}"
+
+        <ListView Grid.Row="1" 
+                  ItemsSource="{Binding service.Users}"
                   MouseDoubleClick="ListView_MouseDoubleClick"
                   SelectedItem="{Binding user}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>
-                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Id}"/>
-                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Login}"/>
-                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Name}"/>
-                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Email}"/>
-                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" 
+                                   Text="{Binding Id}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" 
+                                   Text="{Binding Login}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" 
+                                   Text="{Binding Name}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" 
+                                   Text="{Binding Email}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" 
+                                   Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Аватар: " VerticalAlignment="Center"/>
+                            <Image Source="{Binding UserProfile.AvatarUrl}" 
+                                   Height="50" Width="50" 
+                                   Stretch="UniformToFill"
+                                   Margin="5"/>
+                        </StackPanel>
+
                         <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
-                                <Run Text="Аватар: "/>   
-                                <Image Source="{Binding UserProfile.AvatarUrl}" 
-                                       Height="100" Width="100"/>
-                                <Run Text="Номер телефона: "/>
-                                <Run Text="{Binding UserProfile.Phone}"/>
-                                <Run Text="День рождения: "/>
-                                <Run Text="{Binding UserProfile.Birthday, StringFormat='{}{0:dd.MM.yyyy}'}"/>
-                                <Run Text="Биография: "/>
-                                <Run Text="{Binding UserProfile.Bio}"/>
+                            <Run Text="Номер телефона: "/>
+                            <Run Text="{Binding UserProfile.Phone}"/>
                         </TextBlock>
+
                         <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
-                                <Run Text="Роль: "/>  
-                                <Run Text="{Binding Role.Title}"/>
+                            <Run Text="День рождения: "/>
+                            <Run Text="{Binding UserProfile.Birthday, StringFormat={}{0:dd.MM.yyyy}}"/>
+                        </TextBlock>
+
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                            <Run Text="Биография: "/>
+                            <Run Text="{Binding UserProfile.Bio}"/></TextBlock>
+
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                            <Run Text="Роль: "/>  
+                            <Run Text="{Binding Role.Title}"/>
                         </TextBlock>
                     </StackPanel>
                 </DataTemplate>

@@ -1,0 +1,55 @@
+﻿<Page x:Class="Pract12.Pages.MemberFormPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:m="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pract12.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="MemberFormPage">
+
+    <Grid>
+
+        <StackPanel Margin="10">
+            <TextBlock Style="{StaticResource MaterialDesignHeadline6TextBlock}" 
+                       Text="{Binding Title}" 
+                       Margin="0,0,0,20"/>
+
+            <StackPanel Margin="0,0,0,15">
+                <Label>Пользователь</Label>
+                <ComboBox ItemsSource="{Binding AvailableUsers}"
+                          DisplayMemberPath="Login"
+                          SelectedItem="{Binding SelectedUser}"
+                          Style="{StaticResource MaterialDesignComboBox}"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <Label>Дата вступления</Label>
+                <DatePicker SelectedDate="{Binding JoinedAt}"
+                            Style="{StaticResource MaterialDesignDatePicker}"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,15">
+                <CheckBox Content="Модератор"
+                          IsChecked="{Binding IsModerator}"
+                          Style="{StaticResource MaterialDesignCheckBox}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Style="{StaticResource MaterialDesignFlatButton}" 
+                        Click="save" 
+                        Margin="0,0,10,0"
+                        Width="100">
+                    <TextBlock Text="Сохранить"/>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignFlatButton}" 
+                        Click="back"
+                        Width="100">
+                    <TextBlock Text="Отмена"/>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
